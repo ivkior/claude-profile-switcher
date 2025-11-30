@@ -1,0 +1,82 @@
+{
+  "name": "claude-profile-switcher",
+  "displayName": "Claude Profile Switcher",
+  "description": "Switch Claude Code configuration profiles (.claude) for different task types like investigation, development, and documentation",
+  "version": "0.1.0",
+  "publisher": "ivkior",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivkior/claude-profile-switcher"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "profile",
+    "switcher",
+    "ai",
+    "configuration"
+  ],
+  "icon": "images/icon.png",
+  "activationEvents": [
+    "workspaceContains:.claude-profiles"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-profile-switcher.switch",
+        "title": "Claude: Switch Profile"
+      },
+      {
+        "command": "claude-profile-switcher.showCurrent",
+        "title": "Claude: Show Current Profile"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Profile Switcher",
+      "properties": {
+        "claudeProfileSwitcher.profilesDirectory": {
+          "type": "string",
+          "default": ".claude-profiles",
+          "description": "Directory containing Claude profiles"
+        },
+        "claudeProfileSwitcher.targetDirectory": {
+          "type": "string",
+          "default": ".claude",
+          "description": "Target directory for active Claude configuration"
+        },
+        "claudeProfileSwitcher.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show current profile in status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.0.0"
+  }
+}
